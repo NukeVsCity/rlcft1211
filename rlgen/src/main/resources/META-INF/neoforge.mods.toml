@@ -146,3 +146,16 @@ type="required"
 versionRange="[1.5,)"
 ordering="AFTER"
 side="BOTH"
+
+[[mods]]
+modId="scalinghealth"
+version="1.3.42"
+displayName="Scaling Health (1.12 RLCraft port)"
+description='''Scaling Health 1.3.42 as in RLCraft 2.9.3 (difficulty, blights, heart containers), ported from the 1.12 code with RLCraft's config.'''
+
+[[dependencies.scalinghealth]]
+modId="lycanitesmobs"
+type="required"
+versionRange="[2.0,)"
+ordering="AFTER"
+side="BOTH"

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["ddd", "ddd", "ddd"],
+  "key": { "d": { "item": "scalinghealth:heartdust" } },
+  "result": { "id": "scalinghealth:crystalshard", "count": 1 }
+}

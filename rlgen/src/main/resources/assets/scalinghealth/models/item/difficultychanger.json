@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "scalinghealth:item/enchanted_heart"
+  },
+  "overrides": [
+    { "predicate": { "scalinghealth:meta": 1 }, "model": "scalinghealth:item/cursed_heart" }
+  ]
+}

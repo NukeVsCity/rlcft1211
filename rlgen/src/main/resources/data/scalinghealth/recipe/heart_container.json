@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["sss", "sss", "sss"],
+  "key": { "s": { "item": "scalinghealth:crystalshard" } },
+  "result": { "id": "scalinghealth:heartcontainer", "count": 1 }
+}

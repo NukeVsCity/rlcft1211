@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["did", "bpb", "ttt"],
+  "key": {
+    "i": { "tag": "c:ingots/iron" },
+    "d": { "item": "scalinghealth:heartdust" },
+    "b": { "type": "neoforge:components", "items": "scalinghealth:healingitem", "components": { "scalinghealth:metadata": 0 } },
+    "p": { "item": "minecraft:glistering_melon_slice" },
+    "t": { "item": "minecraft:white_terracotta" }
+  },
+  "result": { "id": "scalinghealth:healingitem", "count": 1, "components": { "scalinghealth:metadata": 1 } }
+}

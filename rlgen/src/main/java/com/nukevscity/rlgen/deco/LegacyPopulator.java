@@ -331,6 +331,7 @@ public final class LegacyPopulator {
       com.nukevscity.rlgen.lyc.FluidLakes.generate(w, cp.x, cp.z);
       com.nukevscity.rlgen.waystones.WildWaystones.generate(w, cp.x, cp.z);
       com.nukevscity.rlgen.rustic.RusticGen.generate(w, cp.x, cp.z);
+      net.silentchaos512.scalinghealth.world.SHWorldGenerator.generate(w, cp); // Scaling Health heart crystal ore, weight 0
       com.nukevscity.rlgen.coral.CoralReefs.generate(w, cp);
       com.nukevscity.rlgen.ntp.LooseRocks.generate(w, cp);
       com.nukevscity.rlgen.quark.FairyRings.generate(w, cp);
