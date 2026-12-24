@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "spartanweaponry:lance_gold"
+  },
+  "result": {
+    "id": "minecraft:gold_nugget",
+    "count": 1
+  },
+  "experience": 99999.0,
+  "cookingtime": 200
+}

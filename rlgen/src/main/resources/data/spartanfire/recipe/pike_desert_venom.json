@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "iceandfire:myrmex_stinger"
+    },
+    {
+      "item": "spartanfire:pike_desert"
+    }
+  ],
+  "result": {
+    "id": "spartanfire:pike_desert_venom"
+  }
+}

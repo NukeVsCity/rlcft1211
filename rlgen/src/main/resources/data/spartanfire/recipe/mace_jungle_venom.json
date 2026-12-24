@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " it",
+    " si",
+    "h  "
+  ],
+  "key": {
+    "i": {
+      "item": "iceandfire:myrmex_jungle_chitin"
+    },
+    "h": {
+      "item": "spartanfire:witherbone_handle"
+    },
+    "s": {
+      "tag": "spartanweaponry:oredict/stick_wood"
+    },
+    "t": {
+      "item": "iceandfire:myrmex_stinger"
+    }
+  },
+  "result": {
+    "id": "spartanfire:mace_jungle_venom"
+  }
+}

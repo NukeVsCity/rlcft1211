@@ -1,0 +1,21 @@
+{
+  "description": {
+    "translate": "enchantment.spartanweaponry:rapid_load"
+  },
+  "supported_items": "#spartanweaponry:crossbows",
+  "weight": 5,
+  "max_level": 3,
+  "min_cost": {
+    "base": 12,
+    "per_level_above_first": 20
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 2,
+  "slots": [
+    "mainhand",
+    "offhand"
+  ]
+}

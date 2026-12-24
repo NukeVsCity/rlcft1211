@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "iceandfire:myrmex_stinger"
+    },
+    {
+      "item": "spartanfire:staff_desert"
+    }
+  ],
+  "result": {
+    "id": "spartanfire:staff_desert_venom"
+  }
+}

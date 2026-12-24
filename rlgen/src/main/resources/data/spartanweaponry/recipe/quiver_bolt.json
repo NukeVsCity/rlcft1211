@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "lsl",
+    "lal",
+    "iii"
+  ],
+  "key": {
+    "l": {
+      "tag": "spartanweaponry:oredict/leather"
+    },
+    "s": {
+      "tag": "spartanweaponry:oredict/string"
+    },
+    "i": {
+      "tag": "spartanweaponry:oredict/ingot_iron"
+    },
+    "a": {
+      "tag": "spartanweaponry:oredict/bolts"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:quiver_bolt"
+  }
+}

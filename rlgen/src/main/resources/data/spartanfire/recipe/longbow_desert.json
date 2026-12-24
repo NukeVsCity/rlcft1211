@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "hwi",
+    "w s",
+    "iss"
+  ],
+  "key": {
+    "i": {
+      "item": "iceandfire:myrmex_desert_chitin"
+    },
+    "h": {
+      "item": "spartanfire:witherbone_handle"
+    },
+    "s": {
+      "tag": "spartanweaponry:oredict/string"
+    },
+    "w": {
+      "tag": "spartanweaponry:oredict/stick_wood"
+    }
+  },
+  "result": {
+    "id": "spartanfire:longbow_desert"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "spartanweaponry:rapier_silver"
+  },
+  "result": {
+    "id": "iceandfire:silver_ingot",
+    "count": 1
+  },
+  "experience": 99999.0,
+  "cookingtime": 200
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "i",
+    "p"
+  ],
+  "key": {
+    "i": {
+      "tag": "spartanweaponry:oredict/gem_diamond"
+    },
+    "p": {
+      "item": "spartanweaponry:pole"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:spear_diamond"
+  }
+}

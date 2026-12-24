@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "spartanweaponry:quiver_arrow",
+    "spartanweaponry:quiver_arrow_moderate",
+    "spartanweaponry:quiver_arrow_heavy",
+    "spartanweaponry:quiver_bolt",
+    "spartanweaponry:quiver_bolt_moderate",
+    "spartanweaponry:quiver_bolt_heavy"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "spartanweaponry:longbow_wood",
+    "spartanweaponry:longbow_leather",
+    "spartanweaponry:longbow_iron",
+    "spartanweaponry:longbow_diamond",
+    "spartanweaponry:longbow_copper",
+    "spartanweaponry:longbow_tin",
+    "spartanweaponry:longbow_bronze",
+    "spartanweaponry:longbow_steel",
+    "spartanweaponry:longbow_silver",
+    "spartanweaponry:longbow_invar",
+    "spartanweaponry:longbow_platinum",
+    "spartanweaponry:longbow_electrum",
+    "spartanweaponry:longbow_nickel",
+    "spartanweaponry:longbow_lead",
+    "spartanfire:longbow_dragonbone",
+    "spartanfire:longbow_fire_dragonbone",
+    "spartanfire:longbow_ice_dragonbone",
+    "spartanfire:longbow_jungle",
+    "spartanfire:longbow_desert",
+    "spartanfire:longbow_jungle_venom",
+    "spartanfire:longbow_desert_venom"
+  ]
+}

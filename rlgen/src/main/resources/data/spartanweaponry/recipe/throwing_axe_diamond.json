@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "hi",
+    " i"
+  ],
+  "key": {
+    "i": {
+      "tag": "spartanweaponry:oredict/gem_diamond"
+    },
+    "h": {
+      "item": "spartanweaponry:handle"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:throwing_axe_diamond"
+  }
+}

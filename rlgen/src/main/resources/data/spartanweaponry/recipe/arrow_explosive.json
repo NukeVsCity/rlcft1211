@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:arrow"
+      }
+    ],
+    [
+      {
+        "item": "spartanweaponry:explosive_charge"
+      }
+    ]
+  ],
+  "result": {
+    "id": "spartanweaponry:arrow_explosive"
+  }
+}

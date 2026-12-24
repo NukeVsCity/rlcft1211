@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "spartanweaponry:longsword_diamond"
+  },
+  "result": {
+    "id": "minecraft:diamond",
+    "count": 1
+  },
+  "experience": 99999.0,
+  "cookingtime": 200
+}

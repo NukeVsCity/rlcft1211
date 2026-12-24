@@ -1,0 +1,22 @@
+{
+  "type": "spartanweaponry:quiver_upgrade",
+  "category": "equipment",
+  "pattern": [
+    "lql",
+    "mmm"
+  ],
+  "key": {
+    "l": {
+      "tag": "spartanweaponry:oredict/leather"
+    },
+    "q": {
+      "item": "spartanweaponry:quiver_bolt_moderate"
+    },
+    "m": {
+      "tag": "spartanweaponry:oredict/gem_diamond"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:quiver_bolt_heavy"
+  }
+}

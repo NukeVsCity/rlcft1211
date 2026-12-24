@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "i",
+    "p",
+    "h"
+  ],
+  "key": {
+    "i": {
+      "tag": "spartanweaponry:oredict/ingot_gold"
+    },
+    "h": {
+      "item": "spartanweaponry:handle"
+    },
+    "p": {
+      "item": "spartanweaponry:pole"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:lance_gold"
+  }
+}
