@@ -128,6 +128,7 @@ public class ScalingHealth {
       NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> {
          CommandScalingHealth.register(e.getDispatcher());
          CommandRecalculate.register(e.getDispatcher());
+         net.silentchaos512.scalinghealth.command.TestCommands.register(e.getDispatcher());
       });
    }
 
