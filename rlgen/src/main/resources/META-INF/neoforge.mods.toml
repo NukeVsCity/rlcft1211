@@ -155,3 +155,12 @@ description='''Infernal Mobs 1.7.6 (rare/ultra/infernal elite mobs with modifier
 
 [[mixins]]
 config="infernalmobs.mixins.json"
+
+[[mods]]
+modId="champions"
+version="1.12.2-1.0.11.10"
+displayName="Champions (1.12 RLCraft port)"
+description='''Champions 1.0.11 (tiered champion mobs with affixes) as in RLCraft 2.9.3, ported from the 1.12 code with RLCraft's config.'''
+
+[[mixins]]
+config="champions.mixins.json"

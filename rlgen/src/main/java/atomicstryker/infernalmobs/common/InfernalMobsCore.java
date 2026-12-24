@@ -150,6 +150,9 @@ public class InfernalMobsCore {
    public void serverStarted(RegisterCommandsEvent evt) {
       InfernalCommandFindEntityClass.register(evt.getDispatcher());
       InfernalCommandSpawnInfernal.register(evt.getDispatcher());
+      if (Boolean.getBoolean("infernalmobs.testcommands")) {
+         InfernalTestCommand.register(evt.getDispatcher());
+      }
    }
 
    @SubscribeEvent

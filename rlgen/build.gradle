@@ -52,3 +52,5 @@ tasks.named('processResources', ProcessResources) {
 }
 neoForge.runs.server.systemProperty 'bettercombatmod.testcommands', 'true'
 neoForge.runs.server.systemProperty 'spartanweaponry.testcommands', 'true'
+neoForge.runs.server.systemProperty 'infernalmobs.testcommands', 'true'
+neoForge.runs.server.systemProperty 'champions.testcommands', 'true'

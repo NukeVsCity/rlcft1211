@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "simpledifficulty:parasites"
+    "simpledifficulty:parasites",
+    "champions:cinder_spark"
   ]
 }
