@@ -159,3 +159,12 @@ type="required"
 versionRange="[2.0,)"
 ordering="AFTER"
 side="BOTH"
+
+[[mods]]
+modId="bloodmoon"
+version="1.5.3"
+displayName="Bloodmoon (1.12 RLCraft port)"
+description='''Bloodmoon 1.5.3 as in RLCraft 2.9.3, ported from the 1.12 code with RLCraft's config.'''
+
+[[mixins]]
+config="bloodmoon.mixins.json"
