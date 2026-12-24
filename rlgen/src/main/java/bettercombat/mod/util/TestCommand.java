@@ -29,6 +29,7 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 public class TestCommand {
    private static final GameProfile PROFILE = new GameProfile(UUID.fromString("6c7963e5-7465-7374-0000-0000000000bc"), "BCTester");
    public static int crits;
+   private static FakePlayer shieldPlayer;
 
    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
       if (!Boolean.getBoolean("bettercombatmod.testcommands")) {
@@ -39,6 +40,49 @@ public class TestCommand {
             crits++;
          }
       });
+      // shield test for the ShieldBreak port: rlcombatshieldtest <attacker> <ticks shield raised> <damage>
+      dispatcher.register(Commands.literal("rlcombatshieldtest").requires(s -> s.hasPermission(2))
+         .then(Commands.argument("attacker", EntityArgument.entity())
+            .then(Commands.argument("ticks", IntegerArgumentType.integer(0))
+               .then(Commands.argument("damage", IntegerArgumentType.integer(1))
+                  .executes(ctx -> {
+                     ServerLevel level = ctx.getSource().getLevel();
+                     Entity att = EntityArgument.getEntity(ctx, "attacker");
+                     int ticks = IntegerArgumentType.getInteger(ctx, "ticks");
+                     int dmg = IntegerArgumentType.getInteger(ctx, "damage");
+                     if (shieldPlayer == null || shieldPlayer.level() != level) {
+                        shieldPlayer = new FakePlayer(level, new GameProfile(UUID.fromString("6c7963e5-7465-7374-0000-0000000000bd"), "SBTester")) {
+                           @Override
+                           public boolean isInvulnerableTo(net.minecraft.world.damagesource.DamageSource source) {
+                              return false;
+                           }
+                        };
+                     }
+                     FakePlayer player = shieldPlayer;
+                     net.neoforged.fml.util.ObfuscationReflectionHelper.setPrivateValue(net.minecraft.server.level.ServerPlayer.class, player, 0, "spawnInvulnerableTime");
+                     player.invulnerableTime = 0;
+                     player.setHealth(player.getMaxHealth());
+                     player.removeAllEffects();
+                     player.getCooldowns().removeCooldown(Items.SHIELD);
+                     player.moveTo(att.getX() + 1.5, att.getY(), att.getZ(), 90.0F, 0.0F);
+                     player.setYHeadRot(90.0F);
+                     player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                     player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
+                     player.startUsingItem(InteractionHand.OFF_HAND);
+                     int dur = player.getUseItem().getUseDuration(player);
+                     net.neoforged.fml.util.ObfuscationReflectionHelper.setPrivateValue(LivingEntity.class, player, dur - ticks, "useItemRemaining");
+                     float hp = player.getHealth();
+                     boolean hurt = player.hurt(level.damageSources().mobAttack((LivingEntity)att), dmg);
+                     ItemStack shield = player.getOffhandItem();
+                     String eff = player.getActiveEffects().stream().map(e -> e.getEffect().getRegisteredName()).toList().toString();
+                     String attEff = ((LivingEntity)att).getActiveEffects().stream().map(e -> e.getEffect().getRegisteredName()).toList().toString();
+                     float cd = player.getCooldowns().getCooldownPercent(Items.SHIELD, 0.0F);
+                     String msg = String.format("shieldtest ticks=%d dmg=%d hurt=%s hpLost=%.1f shieldDamage=%d using=%s cooldown=%.2f defenderEffects=%s attackerEffects=%s attackerMotion=%s",
+                        ticks, dmg, hurt, hp - player.getHealth(), shield.getDamageValue(), player.isUsingItem(), cd, eff, attEff, att.getDeltaMovement());
+                     ((LivingEntity)att).removeAllEffects();
+                     ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
+                     return 1;
+                  })))));
       dispatcher.register(Commands.literal("rlcombattest").requires(s -> s.hasPermission(2))
          .then(Commands.argument("target", EntityArgument.entity())
             .then(Commands.argument("offhand", BoolArgumentType.bool())
