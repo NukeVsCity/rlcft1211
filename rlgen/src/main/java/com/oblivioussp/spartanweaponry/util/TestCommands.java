@@ -51,6 +51,14 @@ public final class TestCommands {
          this.attackStrengthTicker = 1000;
       }
 
+      /** FakePlayer is invulnerable; the block test needs a player that can be hurt */
+      boolean vulnerable;
+
+      @Override
+      public boolean isInvulnerableTo(net.minecraft.world.damagesource.DamageSource source) {
+         return !this.vulnerable && super.isInvulnerableTo(source);
+      }
+
       void usedFor(int ticks) {
          this.useItemRemaining = this.getUseItem().getUseDuration(this) - ticks;
       }
@@ -175,7 +183,17 @@ public final class TestCommands {
                ServerLevel level = ctx.getSource().getLevel();
                Vec3 pos = ctx.getSource().getPosition();
                TestPlayer p = player(level, pos);
+               p.vulnerable = true;
+               try {
+                  java.lang.reflect.Field f = net.minecraft.server.level.ServerPlayer.class.getDeclaredField("spawnInvulnerableTime");
+                  f.setAccessible(true);
+                  f.setInt(p, 0);
+               } catch (ReflectiveOperationException e) {
+                  throw new RuntimeException(e);
+               }
+               p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                p.setHealth(20.0F);
+               p.invulnerableTime = 0;
                p.hold(ItemStack.EMPTY);
                ResourceLocation id = ResourceLocation.parse(StringArgumentType.getString(ctx, "item"));
                ItemStack shield = new ItemStack(BuiltInRegistries.ITEM.get(id));
@@ -189,6 +207,7 @@ public final class TestCommands {
                   p.isBlocking(), hurt, p.getHealth(), shield.getDamageValue(), shield.getMaxDamage(), attacker.getHealth());
                com.oblivioussp.spartanweaponry.ModSpartanWeaponry.LOG.info(msg);
                p.stopUsingItem();
+               p.vulnerable = false;
                p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
                attacker.discard();
                ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
