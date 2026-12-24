@@ -91,6 +91,12 @@ versionRange="[1.0,)"
 ordering="AFTER"
 side="BOTH"
 
+[[mods]]
+modId="elenaidodge"
+version="2.1"
+displayName="Elenai Dodge (1.12 RLCraft port)"
+description='''Elenai Dodge 2.1 (dodge, wall jump, ledge grab) as in RLCraft 2.9.3, ported from the 1.12 code.'''
+
 [[mixins]]
 config="iceandfire.mixins.json"
 
