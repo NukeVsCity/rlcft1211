@@ -116,8 +116,10 @@ public class ThrowingUpgradeRecipe extends CustomRecipe {
       private final StreamCodec<RegistryFriendlyByteBuf, ThrowingUpgradeRecipe> streamCodec;
 
       Serializer(boolean venom) {
-         this.codec = MapCodec.unit(() -> new ThrowingUpgradeRecipe(venom));
-         this.streamCodec = StreamCodec.unit(new ThrowingUpgradeRecipe(venom));
+         // one instance: StreamCodec.unit only encodes the very object it was given
+         ThrowingUpgradeRecipe instance = new ThrowingUpgradeRecipe(venom);
+         this.codec = MapCodec.unit(instance);
+         this.streamCodec = StreamCodec.unit(instance);
       }
 
       @Override
