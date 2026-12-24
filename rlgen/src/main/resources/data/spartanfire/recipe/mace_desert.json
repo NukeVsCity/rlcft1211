@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " ii",
+    " si",
+    "h  "
+  ],
+  "key": {
+    "i": {
+      "item": "iceandfire:myrmex_desert_chitin"
+    },
+    "h": {
+      "item": "spartanfire:witherbone_handle"
+    },
+    "s": {
+      "tag": "spartanweaponry:oredict/stick_wood"
+    }
+  },
+  "result": {
+    "id": "spartanfire:mace_desert"
+  }
+}

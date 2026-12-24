@@ -51,6 +51,10 @@ public final class TestCommands {
          this.attackStrengthTicker = 1000;
       }
 
+      void usedFor(int ticks) {
+         this.useItemRemaining = this.getUseItem().getUseDuration(this) - ticks;
+      }
+
       void hold(ItemStack stack) {
          ItemStack old = this.getMainHandItem();
          old.forEachModifier(EquipmentSlot.MAINHAND, (attr, mod) -> {
@@ -103,8 +107,12 @@ public final class TestCommands {
             ServerLevel level = ctx.getSource().getLevel();
             TestPlayer p = player(level, ctx.getSource().getPosition());
             StringBuilder sb = new StringBuilder();
-            for (String name : ItemRegistrySW.BY_NAME.keySet()) {
-               Item item = ItemRegistrySW.get(name);
+            for (Item item : BuiltInRegistries.ITEM) {
+               ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);
+               if (!key.getNamespace().startsWith("spartan")) {
+                  continue;
+               }
+               String name = key.toString();
                p.hold(new ItemStack(item));
                sb.append(name).append(' ').append(fmt(p.getAttributeValue(Attributes.ATTACK_DAMAGE))).append(' ')
                   .append(fmt(p.getAttributeValue(Attributes.ATTACK_SPEED))).append(' ').append(fmt(p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE)))
@@ -115,12 +123,13 @@ public final class TestCommands {
             ctx.getSource().sendSuccess(() -> Component.literal("attrs logged"), false);
             return 1;
          }))
-         .then(Commands.literal("hit").then(Commands.argument("item", StringArgumentType.word()).then(Commands.argument("mob", StringArgumentType.greedyString())
+         .then(Commands.literal("hit").then(Commands.argument("item", StringArgumentType.string()).then(Commands.argument("mob", StringArgumentType.greedyString())
             .executes(ctx -> {
                ServerLevel level = ctx.getSource().getLevel();
                Vec3 pos = ctx.getSource().getPosition();
                TestPlayer p = player(level, pos);
-               p.hold(new ItemStack(ItemRegistrySW.get(StringArgumentType.getString(ctx, "item"))));
+               String nm = StringArgumentType.getString(ctx, "item");
+               p.hold(new ItemStack(nm.contains(":") ? BuiltInRegistries.ITEM.get(ResourceLocation.parse(nm)) : ItemRegistrySW.get(nm)));
                LivingEntity target = spawnTarget(level, StringArgumentType.getString(ctx, "mob"), pos.add(0, 0, 2.0));
                float before = target.getHealth();
                p.fullStrength();
@@ -134,12 +143,13 @@ public final class TestCommands {
                ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
                return 1;
             }))))
-         .then(Commands.literal("shoot").then(Commands.argument("item", StringArgumentType.word()).then(Commands.argument("ticks", IntegerArgumentType.integer(0))
+         .then(Commands.literal("shoot").then(Commands.argument("item", StringArgumentType.string()).then(Commands.argument("ticks", IntegerArgumentType.integer(0))
             .then(Commands.argument("mob", StringArgumentType.greedyString()).executes(ctx -> {
                ServerLevel level = ctx.getSource().getLevel();
                Vec3 pos = ctx.getSource().getPosition();
                TestPlayer p = player(level, pos);
-               ItemStack stack = new ItemStack(ItemRegistrySW.get(StringArgumentType.getString(ctx, "item")));
+               String nm = StringArgumentType.getString(ctx, "item");
+               ItemStack stack = new ItemStack(nm.contains(":") ? BuiltInRegistries.ITEM.get(ResourceLocation.parse(nm)) : ItemRegistrySW.get(nm));
                if (stack.getItem() instanceof ItemThrowingWeapon tw) {
                   stack = tw.creativeStack();
                   NBTHelper.edit(stack, t -> t.putUUID("UUID", UUID.randomUUID()));
@@ -160,6 +170,30 @@ public final class TestCommands {
                ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
                return 1;
             })))))
+         .then(Commands.literal("block").then(Commands.argument("item", StringArgumentType.string()).then(Commands.argument("amount", IntegerArgumentType.integer(1))
+            .executes(ctx -> {
+               ServerLevel level = ctx.getSource().getLevel();
+               Vec3 pos = ctx.getSource().getPosition();
+               TestPlayer p = player(level, pos);
+               p.setHealth(20.0F);
+               p.hold(ItemStack.EMPTY);
+               ResourceLocation id = ResourceLocation.parse(StringArgumentType.getString(ctx, "item"));
+               ItemStack shield = new ItemStack(BuiltInRegistries.ITEM.get(id));
+               p.setItemInHand(InteractionHand.OFF_HAND, shield);
+               p.startUsingItem(InteractionHand.OFF_HAND);
+               p.usedFor(10);
+               LivingEntity attacker = spawnTarget(level, "minecraft:husk", pos.add(0, 0, 2.0));
+               float amount = IntegerArgumentType.getInteger(ctx, "amount");
+               boolean hurt = p.hurt(level.damageSources().mobAttack(attacker), amount);
+               String msg = String.format("SWTEST block %s %.0f: blocking=%s hurt=%s player health %.2f shield damage %d/%d attacker health %.2f", id, amount,
+                  p.isBlocking(), hurt, p.getHealth(), shield.getDamageValue(), shield.getMaxDamage(), attacker.getHealth());
+               com.oblivioussp.spartanweaponry.ModSpartanWeaponry.LOG.info(msg);
+               p.stopUsingItem();
+               p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+               attacker.discard();
+               ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
+               return 1;
+            }))))
          .then(Commands.literal("status").executes(ctx -> {
             String msg = lastTarget == null ? "no target" : String.format("SWTEST status target %s health %.2f -> %.2f damage %.2f", lastTarget.getType().toShortString(),
                lastHealth, lastTarget.getHealth(), lastHealth - lastTarget.getHealth());

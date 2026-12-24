@@ -86,3 +86,29 @@ description='''Spartan Weaponry 1.5.3 as in RLCraft 2.9.3, ported from the 1.12 
 
 [[mixins]]
 config="spartanweaponry.mixins.json"
+
+[[mods]]
+modId="spartanshields"
+version="1.5.5"
+displayName="Spartan Shields (1.12 RLCraft port)"
+description='''Spartan Shields 1.5.5 as in RLCraft 2.9.3, ported from the 1.12 code with RLCraft's config.'''
+
+[[mods]]
+modId="spartanfire"
+version="1.1.0"
+displayName="Spartan Fire (1.12 RLCraft port)"
+description='''spartanfire_rlcraft 1.1.0: Spartan Weaponry weapons of Ice and Fire's dragonbone and myrmex chitin, ported from the 1.12 code.'''
+
+[[dependencies.spartanfire]]
+modId="iceandfire"
+type="required"
+versionRange="[1.7,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.spartanfire]]
+modId="spartanweaponry"
+type="required"
+versionRange="[1.5,)"
+ordering="AFTER"
+side="BOTH"

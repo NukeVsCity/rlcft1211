@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " t ",
+    " i ",
+    "ip "
+  ],
+  "key": {
+    "i": {
+      "item": "iceandfire:myrmex_jungle_chitin"
+    },
+    "p": {
+      "item": "spartanfire:witherbone_pole"
+    },
+    "t": {
+      "item": "iceandfire:myrmex_stinger"
+    }
+  },
+  "result": {
+    "id": "spartanfire:glaive_jungle_venom"
+  }
+}

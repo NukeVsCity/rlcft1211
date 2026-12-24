@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ht",
+    " i"
+  ],
+  "key": {
+    "i": {
+      "item": "iceandfire:myrmex_desert_chitin"
+    },
+    "h": {
+      "item": "spartanfire:witherbone_handle"
+    },
+    "t": {
+      "item": "iceandfire:myrmex_stinger"
+    }
+  },
+  "result": {
+    "id": "spartanfire:throwing_axe_desert_venom"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "bsi",
+    "sw ",
+    "t h"
+  ],
+  "key": {
+    "b": {
+      "item": "minecraft:bow"
+    },
+    "i": {
+      "item": "iceandfire:myrmex_jungle_chitin"
+    },
+    "h": {
+      "item": "spartanfire:witherbone_handle"
+    },
+    "s": {
+      "tag": "spartanweaponry:oredict/string"
+    },
+    "t": {
+      "item": "iceandfire:myrmex_stinger"
+    },
+    "w": {
+      "tag": "spartanweaponry:oredict/log_wood"
+    }
+  },
+  "result": {
+    "id": "spartanfire:crossbow_jungle_venom"
+  }
+}

@@ -14,6 +14,13 @@
     "spartanweaponry:longbow_platinum",
     "spartanweaponry:longbow_electrum",
     "spartanweaponry:longbow_nickel",
-    "spartanweaponry:longbow_lead"
+    "spartanweaponry:longbow_lead",
+    "spartanfire:longbow_dragonbone",
+    "spartanfire:longbow_fire_dragonbone",
+    "spartanfire:longbow_ice_dragonbone",
+    "spartanfire:longbow_jungle",
+    "spartanfire:longbow_desert",
+    "spartanfire:longbow_jungle_venom",
+    "spartanfire:longbow_desert_venom"
   ]
 }

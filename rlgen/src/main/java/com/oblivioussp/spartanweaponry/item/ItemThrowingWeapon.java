@@ -404,6 +404,11 @@ public class ItemThrowingWeapon extends Item implements IWeaponPropertyContainer
          : super.getName(stack);
    }
 
+   public ItemThrowingWeapon addWeaponProperty(WeaponProperty prop) {
+      this.properties.add(prop);
+      return this;
+   }
+
    @Override
    public boolean hasWeaponProperty(WeaponProperty prop) {
       return this.properties.contains(prop) || this.materialEx.getAllWeaponProperties().contains(prop);
