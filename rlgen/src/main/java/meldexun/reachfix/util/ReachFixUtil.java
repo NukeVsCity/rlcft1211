@@ -17,6 +17,8 @@ public class ReachFixUtil {
    private static final ResourceLocation REACH_ID = ResourceLocation.fromNamespaceAndPath("reachfix", "base_reach");
    private static final ResourceLocation ENTITY_REACH_ID = ResourceLocation.fromNamespaceAndPath("reachfix", "base_entity_reach");
    private static final ResourceLocation SPARTAN_ID = ResourceLocation.fromNamespaceAndPath("reachfix", "spartan_reach");
+   /** com.oblivioussp.spartanweaponry.item.ItemSwordBase.REACH_MODIFIER */
+   public static final ResourceLocation SPARTAN_ITEM_ID = ResourceLocation.fromNamespaceAndPath("spartanweaponry", "reach");
    /** 1.21 vanilla: creative mode adds 0.5 block and 2.0 entity interaction range on top of the bases 4.5 and 3.0 */
    private static final double VANILLA_BLOCK = 4.5;
    private static final double VANILLA_ENTITY = 3.0;
@@ -39,7 +41,11 @@ public class ReachFixUtil {
       set(player, Attributes.BLOCK_INTERACTION_RANGE, REACH_ID, block);
       set(player, Attributes.ENTITY_INTERACTION_RANGE, ENTITY_REACH_ID, entity);
       set(player, Attributes.BLOCK_INTERACTION_RANGE, SPARTAN_ID, spartan);
-      set(player, Attributes.ENTITY_INTERACTION_RANGE, SPARTAN_ID, spartan);
+      // the Spartan Weaponry port gives reach weapons their own entity range modifier (its 1.12 reach without RLCombat/ReachFix);
+      // with ReachFix 1.12 ignored that path, so it is cancelled out here
+      AttributeInstance entityRange = player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
+      AttributeModifier own = entityRange == null ? null : entityRange.getModifier(SPARTAN_ITEM_ID);
+      set(player, Attributes.ENTITY_INTERACTION_RANGE, SPARTAN_ID, spartan - (own == null ? 0.0 : own.amount()));
    }
 
    private static void set(Player player, Holder<Attribute> attr, ResourceLocation id, double value) {

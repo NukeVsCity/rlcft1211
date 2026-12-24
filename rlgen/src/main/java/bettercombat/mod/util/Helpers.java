@@ -51,7 +51,11 @@ public final class Helpers {
    }
 
    /** 1.12: item modifiers whose name contains attackDamage / attackSpeed / reachDistance; 1.21 modifiers are matched by attribute */
-   private static boolean swapped(Holder<Attribute> attr) {
+   private static boolean swapped(Holder<Attribute> attr, AttributeModifier mod) {
+      // the Spartan reach modifier is not swapped: 1.12 Spartan items had no reachDistance modifier (ReachFix adds the reach per hand)
+      if (mod.id().equals(meldexun.reachfix.util.ReachFixUtil.SPARTAN_ITEM_ID)) {
+         return false;
+      }
       return attr.is(Attributes.ATTACK_DAMAGE) || attr.is(Attributes.ATTACK_SPEED) || attr.is(Attributes.ENTITY_INTERACTION_RANGE)
          || attr.is(Attributes.BLOCK_INTERACTION_RANGE);
    }
@@ -59,7 +63,7 @@ public final class Helpers {
    public static void clearOldModifiers(LivingEntity entity, ItemStack stack) {
       if (!stack.isEmpty() && entity != null) {
          stack.forEachModifier(EquipmentSlot.MAINHAND, (attr, mod) -> {
-            if (swapped(attr)) {
+            if (swapped(attr, mod)) {
                AttributeInstance inst = entity.getAttribute(attr);
                if (inst != null) {
                   inst.removeModifier(mod.id());
@@ -72,7 +76,7 @@ public final class Helpers {
    public static void addNewModifiers(LivingEntity entity, ItemStack stack) {
       if (!stack.isEmpty() && entity != null) {
          stack.forEachModifier(EquipmentSlot.MAINHAND, (attr, mod) -> {
-            if (swapped(attr)) {
+            if (swapped(attr, mod)) {
                AttributeInstance inst = entity.getAttribute(attr);
                if (inst != null && !inst.hasModifier(mod.id())) {
                   inst.addTransientModifier(mod);

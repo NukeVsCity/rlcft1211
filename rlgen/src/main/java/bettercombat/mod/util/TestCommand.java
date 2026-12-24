@@ -31,10 +31,44 @@ public class TestCommand {
    public static int crits;
    private static FakePlayer shieldPlayer;
 
-   public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+   public static void register(CommandDispatcher<CommandSourceStack> dispatcher, net.minecraft.commands.CommandBuildContext buildCtx) {
       if (!Boolean.getBoolean("bettercombatmod.testcommands")) {
          return;
       }
+      // reach test for ReachFix: rlcombatreach <main item> <off item>
+      dispatcher.register(Commands.literal("rlcombatreach").requires(s -> s.hasPermission(2))
+         .then(Commands.argument("main", net.minecraft.commands.arguments.item.ItemArgument.item(buildCtx))
+            .then(Commands.argument("off", net.minecraft.commands.arguments.item.ItemArgument.item(buildCtx))
+               .executes(ctx -> {
+                  ServerLevel level = ctx.getSource().getLevel();
+                  FakePlayer player = FakePlayerFactory.get(level, PROFILE);
+                  Helpers.clearOldModifiers(player, player.getMainHandItem());
+                  player.setItemInHand(InteractionHand.MAIN_HAND, net.minecraft.commands.arguments.item.ItemArgument.getItem(ctx, "main").createItemStack(1, false));
+                  player.setItemInHand(InteractionHand.OFF_HAND, net.minecraft.commands.arguments.item.ItemArgument.getItem(ctx, "off").createItemStack(1, false));
+                  // what the equipment tick does: the main-hand item modifiers (all of them, incl. the Spartan reach one)
+                  player.getMainHandItem().forEachModifier(net.minecraft.world.entity.EquipmentSlot.MAINHAND, (attr, mod) -> {
+                     var inst = player.getAttribute(attr);
+                     if (inst != null) {
+                        inst.removeModifier(mod.id());
+                        inst.addTransientModifier(mod);
+                     }
+                  });
+                  meldexun.reachfix.util.ReachFixUtil.updateBaseReachModifier(player);
+                  String msg = String.format("rlcombatreach main=%s off=%s entityReachMain=%.2f entityReachOff=%.2f blockReachMain=%.2f blockReachOff=%.2f",
+                     player.getMainHandItem().getItem(), player.getOffhandItem().getItem(),
+                     meldexun.reachfix.util.ReachFixUtil.getEntityReach(player, InteractionHand.MAIN_HAND),
+                     meldexun.reachfix.util.ReachFixUtil.getEntityReach(player, InteractionHand.OFF_HAND),
+                     meldexun.reachfix.util.ReachFixUtil.getBlockReach(player, InteractionHand.MAIN_HAND),
+                     meldexun.reachfix.util.ReachFixUtil.getBlockReach(player, InteractionHand.OFF_HAND));
+                  ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
+                  player.getMainHandItem().forEachModifier(net.minecraft.world.entity.EquipmentSlot.MAINHAND, (attr, mod) -> {
+                     var inst = player.getAttribute(attr);
+                     if (inst != null) {
+                        inst.removeModifier(mod.id());
+                     }
+                  });
+                  return 1;
+               }))));
       NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.CriticalHitEvent e) -> {
          if (e.isCriticalHit() && e.getEntity().getGameProfile() == PROFILE) {
             crits++;

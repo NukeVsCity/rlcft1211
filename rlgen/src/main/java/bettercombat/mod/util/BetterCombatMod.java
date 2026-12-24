@@ -47,8 +47,12 @@ public class BetterCombatMod {
       NeoForge.EVENT_BUS.register(EventHandlers.INSTANCE);
       spartanLoaded = ModList.get().isLoaded("spartanweaponry");
       iceAndFireLoaded = ModList.get().isLoaded("iceandfire");
+      if (spartanLoaded) {
+         // 1.12 Spartan Weaponry registered its RLCombat handler when bettercombatmod was loaded
+         NeoForge.EVENT_BUS.register(new com.oblivioussp.spartanweaponry.compat.rlcombat.EventHandlerRLCombat());
+      }
       modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(ConfigurationHandler::createInstLists));
-      NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) -> TestCommand.register(e.getDispatcher()));
+      NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) -> TestCommand.register(e.getDispatcher(), e.getBuildContext()));
       if (FMLEnvironment.dist == Dist.CLIENT) {
          bettercombat.mod.client.ClientProxy.preInit();
       }
