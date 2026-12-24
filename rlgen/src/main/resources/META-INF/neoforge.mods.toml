@@ -146,3 +146,12 @@ type="required"
 versionRange="[1.5,)"
 ordering="AFTER"
 side="BOTH"
+
+[[mods]]
+modId="infernalmobs"
+version="1.7.6"
+displayName="Infernal Mobs (1.12 RLCraft port)"
+description='''Infernal Mobs 1.7.6 (rare/ultra/infernal elite mobs with modifiers) as in RLCraft 2.9.3, ported from the 1.12 code with RLCraft's config.'''
+
+[[mixins]]
+config="infernalmobs.mixins.json"
