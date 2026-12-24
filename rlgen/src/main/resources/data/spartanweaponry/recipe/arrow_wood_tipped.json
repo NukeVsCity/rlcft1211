@@ -1,0 +1,5 @@
+{
+  "type": "spartanweaponry:tipped_projectile",
+  "input": "spartanweaponry:arrow_wood",
+  "output": "spartanweaponry:arrow_wood_tipped"
+}

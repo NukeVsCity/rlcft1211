@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "www",
+    "www",
+    "wws"
+  ],
+  "key": {
+    "s": {
+      "tag": "minecraft:wool"
+    },
+    "w": {
+      "tag": "spartanweaponry:oredict/stick_wood"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:pole",
+    "count": 4
+  }
+}

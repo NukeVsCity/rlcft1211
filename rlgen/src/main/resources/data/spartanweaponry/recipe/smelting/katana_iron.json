@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "spartanweaponry:katana_iron"
+  },
+  "result": {
+    "id": "minecraft:iron_nugget",
+    "count": 4
+  },
+  "experience": 99999.0,
+  "cookingtime": 200
+}

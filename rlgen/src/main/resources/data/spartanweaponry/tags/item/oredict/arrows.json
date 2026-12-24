@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:arrow",
+    "spartanweaponry:arrow_wood",
+    "spartanweaponry:arrow_iron",
+    "spartanweaponry:arrow_diamond"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "type": "spartanweaponry:tipped_projectile",
+  "input": "spartanweaponry:bolt",
+  "output": "spartanweaponry:bolt_tipped"
+}

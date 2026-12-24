@@ -1,0 +1,22 @@
+{
+  "type": "spartanweaponry:quiver_upgrade",
+  "category": "equipment",
+  "pattern": [
+    "lql",
+    "mmm"
+  ],
+  "key": {
+    "l": {
+      "tag": "spartanweaponry:oredict/leather"
+    },
+    "q": {
+      "item": "spartanweaponry:quiver_arrow"
+    },
+    "m": {
+      "tag": "spartanweaponry:oredict/ingot_gold"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:quiver_arrow_moderate"
+  }
+}

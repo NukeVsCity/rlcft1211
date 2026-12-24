@@ -68,24 +68,13 @@ public class ToolMaterialEx {
       return m;
    }
 
-   /** 1.12 ore dictionary name -> 1.21 item tag (a "mod:item" string is a single item) */
+   /**
+    * 1.12 ore dictionary name -> the item tag spartanweaponry:oredict/<snake_case name> holding what RLCraft registered under that name
+    * (ingotSilver = Ice and Fire silver, ingotSteel / ingotBronze = Varied Commodities (empty until it is ported), ingotCopper ... = empty).
+    */
    public static TagKey<Item> oreTag(String ore) {
-      String t = switch (ore) {
-         case "plankWood" -> "minecraft:planks";
-         case "cobblestone" -> "c:cobblestones";
-         case "leather" -> "c:leathers";
-         case "gemDiamond" -> "c:gems/diamond";
-         case "string" -> "c:strings";
-         case "stickWood" -> "c:rods/wooden";
-         default -> {
-            if (ore.contains(":")) {
-               yield ore;
-            }
-            String[] split = ore.split("(?=[A-Z])", 2);
-            yield "c:" + split[0] + "s/" + split[1].toLowerCase();
-         }
-      };
-      return TagKey.create(Registries.ITEM, ResourceLocation.parse(t));
+      String name = ore.substring(ore.indexOf(':') + 1).replaceAll("(?<!^)(?=[A-Z])", "_").toLowerCase();
+      return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("spartanweaponry", "oredict/" + name));
    }
 
    public Tier getMaterial() {
@@ -125,8 +114,7 @@ public class ToolMaterialEx {
 
             @Override
             public Ingredient getRepairIngredient() {
-               return self.repairOreDict.contains(":") ? Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse(self.repairOreDict)))
-                  : Ingredient.of(oreTag(self.repairOreDict));
+               return Ingredient.of(oreTag(self.repairOreDict));
             }
          };
       }
@@ -147,17 +135,11 @@ public class ToolMaterialEx {
 
    /** OreDictionary.itemMatches against the repair ore (false if no item has it, like a missing ore name) */
    public boolean doesOreDictMatch(ItemStack stack) {
-      if (this.repairOreDict.contains(":")) {
-         return stack.getItem() == net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse(this.repairOreDict));
-      }
       return stack.is(oreTag(this.repairOreDict));
    }
 
    /** the 1.12 "can't craft, missing material" check: no item carries the ore name */
    public boolean oreExists() {
-      if (this.repairOreDict.contains(":")) {
-         return net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(this.repairOreDict));
-      }
       return net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(oreTag(this.repairOreDict)).map(s -> s.size() > 0).orElse(false);
    }
 

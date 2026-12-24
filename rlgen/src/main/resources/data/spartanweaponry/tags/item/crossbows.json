@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "spartanweaponry:crossbow_wood",
+    "spartanweaponry:crossbow_leather",
+    "spartanweaponry:crossbow_iron",
+    "spartanweaponry:crossbow_diamond",
+    "spartanweaponry:crossbow_copper",
+    "spartanweaponry:crossbow_tin",
+    "spartanweaponry:crossbow_bronze",
+    "spartanweaponry:crossbow_steel",
+    "spartanweaponry:crossbow_silver",
+    "spartanweaponry:crossbow_invar",
+    "spartanweaponry:crossbow_platinum",
+    "spartanweaponry:crossbow_electrum",
+    "spartanweaponry:crossbow_nickel",
+    "spartanweaponry:crossbow_lead"
+  ]
+}

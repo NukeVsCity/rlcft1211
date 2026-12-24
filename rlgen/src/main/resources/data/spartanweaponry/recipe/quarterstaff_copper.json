@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  i",
+    " p ",
+    "i  "
+  ],
+  "key": {
+    "i": {
+      "tag": "spartanweaponry:oredict/ingot_copper"
+    },
+    "p": {
+      "item": "spartanweaponry:pole"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:staff_copper"
+  }
+}

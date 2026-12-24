@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    [
+      {
+        "tag": "spartanweaponry:oredict/dust_glowstone"
+      }
+    ],
+    [
+      {
+        "tag": "spartanweaponry:oredict/dust_glowstone"
+      }
+    ],
+    [
+      {
+        "item": "spartanweaponry:bolt"
+      }
+    ]
+  ],
+  "result": {
+    "id": "spartanweaponry:bolt_spectral"
+  }
+}

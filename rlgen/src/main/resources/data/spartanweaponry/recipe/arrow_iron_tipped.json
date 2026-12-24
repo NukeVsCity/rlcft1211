@@ -1,0 +1,5 @@
+{
+  "type": "spartanweaponry:tipped_projectile",
+  "input": "spartanweaponry:arrow_iron",
+  "output": "spartanweaponry:arrow_iron_tipped"
+}

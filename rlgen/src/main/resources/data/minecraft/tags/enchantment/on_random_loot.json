@@ -2,6 +2,17 @@
   "replace": false,
   "values": [
     "simpledifficulty:chilling",
-    "simpledifficulty:heating"
+    "simpledifficulty:heating",
+    "spartanweaponry:propulsion",
+    "spartanweaponry:razors_edge",
+    "spartanweaponry:incendiary",
+    "spartanweaponry:lucky_throw",
+    "spartanweaponry:hydrodynamic",
+    "spartanweaponry:supercharge",
+    "spartanweaponry:expanse",
+    "spartanweaponry:return",
+    "spartanweaponry:rapid_load",
+    "spartanweaponry:spreadshot",
+    "spartanweaponry:sharpshooter"
   ]
 }

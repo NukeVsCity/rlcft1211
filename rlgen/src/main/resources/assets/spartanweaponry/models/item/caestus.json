@@ -1,0 +1,110 @@
+{
+  "parent": "spartanweaponry:item/caestus_model",
+  "textures": {
+    "layer0": "spartanweaponry:items/caestus_model"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        270
+      ],
+      "translation": [
+        0.0,
+        -2.0,
+        2.75
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        270
+      ],
+      "translation": [
+        0.0,
+        -2.0,
+        2.75
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        30,
+        330,
+        330
+      ],
+      "translation": [
+        0.0,
+        -1.0,
+        -2.5
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        30,
+        330,
+        330
+      ],
+      "translation": [
+        0.0,
+        -1.0,
+        -2.5
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        316,
+        0
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

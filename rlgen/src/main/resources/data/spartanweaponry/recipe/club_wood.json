@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " w",
+    "w "
+  ],
+  "key": {
+    "w": {
+      "tag": "spartanweaponry:oredict/log_wood"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:club_wood"
+  }
+}

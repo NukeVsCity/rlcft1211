@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    [
+      {
+        "tag": "spartanweaponry:oredict/stick_wood"
+      }
+    ],
+    [
+      {
+        "tag": "spartanweaponry:oredict/stick_wood"
+      }
+    ],
+    [
+      {
+        "tag": "spartanweaponry:oredict/stick_wood"
+      }
+    ],
+    [
+      {
+        "tag": "spartanweaponry:oredict/stick_wood"
+      }
+    ],
+    [
+      {
+        "tag": "minecraft:wool"
+      }
+    ]
+  ],
+  "result": {
+    "id": "spartanweaponry:handle",
+    "count": 4
+  }
+}

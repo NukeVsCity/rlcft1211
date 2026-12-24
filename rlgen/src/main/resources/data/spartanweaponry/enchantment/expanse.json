@@ -1,0 +1,21 @@
+{
+  "description": {
+    "translate": "enchantment.spartanweaponry:expanse"
+  },
+  "supported_items": "#spartanweaponry:throwing_weapons",
+  "weight": 2,
+  "max_level": 2,
+  "min_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 25,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand",
+    "offhand"
+  ]
+}

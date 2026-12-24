@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "spartanweaponry:battleaxe_diamond"
+  },
+  "result": {
+    "id": "minecraft:diamond",
+    "count": 2
+  },
+  "experience": 99999.0,
+  "cookingtime": 200
+}

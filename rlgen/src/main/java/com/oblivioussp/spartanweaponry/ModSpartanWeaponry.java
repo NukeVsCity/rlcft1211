@@ -51,9 +51,11 @@ public final class ModSpartanWeaponry {
       ItemRegistrySW.MENUS.register(modBus);
       EntityRegistrySW.ENTITIES.register(modBus);
       SoundRegistry.SOUNDS.register(modBus);
+      com.oblivioussp.spartanweaponry.init.RecipeRegistry.SERIALIZERS.register(modBus);
       TABS.register(modBus);
       modBus.addListener(NetworkHandler::register);
       NeoForge.EVENT_BUS.register(EventHandlerCommon.class);
+      NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) -> com.oblivioussp.spartanweaponry.util.TestCommands.register(e.getDispatcher()));
       LOG.info("Starting up Spartan Weaponry!");
    }
 
