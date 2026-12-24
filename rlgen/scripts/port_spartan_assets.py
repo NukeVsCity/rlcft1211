@@ -192,7 +192,8 @@ for out, quiver, mat in [('quiver_arrow_moderate', 'quiver_arrow', 'ingot_gold')
                                                             'm': {'tag': 'spartanweaponry:oredict/' + mat}},
                                                     'result': {'id': 'spartanweaponry:' + out}})
 
-# Shiv.zs furnace.addRecipe(output, <spartanweaponry:weapon:*>, 99999): only outputs that exist in this pack (minecraft:, iceandfire:)
+# Shiv.zs furnace.addRecipe(output, <spartanweaponry:weapon:*>, 99999): only outputs that exist in this pack (minecraft:, iceandfire:).
+# 1.12 SlotFurnaceOutput gave exactly 1 xp per item for any value >= 1, so the 1.21 recipe gets 1.0
 SHIV = os.path.join(DEC, '..', '..', 'pack', 'x', 'overrides', 'scripts', 'Shiv.zs')
 smelt = 0
 if os.path.exists(SHIV):
@@ -204,7 +205,7 @@ if os.path.exists(SHIV):
       if not (outid.startswith('minecraft:') or outid.startswith('iceandfire:')):
          continue
       w(os.path.join(RD, 'smelting', inp + '.json'), {'type': 'minecraft:smelting', 'category': 'misc', 'ingredient': {'item': 'spartanweaponry:' + inp},
-                                                      'result': {'id': outid, 'count': count}, 'experience': xp, 'cookingtime': 200})
+                                                      'result': {'id': outid, 'count': count}, 'experience': min(xp, 1.0), 'cookingtime': 200})
       smelt += 1
 print('recipes', n, 'smelting', smelt)
 

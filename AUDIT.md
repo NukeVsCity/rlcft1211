@@ -140,7 +140,7 @@ look-alikes (convert_rc.py MOD_BLOCKS). After changing the mapping: re-run conve
 | DynamicSurroundingsHuds-1.12.2-3.6.0.0.jar | Client visuals/feel | TODO later (client look/feel: port 1.12 or check) |
 | DynamicTrees-1.12.2-0.9.29.jar | World gen | DONE (world gen) |
 | DynamicTreesTraverse-1.12.2-2.1.jar | World gen | DONE (world gen) |
-| ElenaiDodge-1.12.2-2.1.jar | Gameplay (combat/items) | TODO |
+| ElenaiDodge-1.12.2-2.1.jar | Gameplay (combat/items) | DONE (v0.13.0) |
 | Emis_Rlcraft.zip | Resource pack | with its mod |
 | EnchantmentDescriptions-1.12.2-1.1.20.jar | Client visuals/feel | TODO later (client look/feel: port 1.12 or check) |
 | EnhancedVisuals_v1.4.4_mc1.12.2.jar | Client visuals/feel | TODO later (client look/feel: port 1.12 or check) |
@@ -188,12 +188,12 @@ look-alikes (convert_rc.py MOD_BLOCKS). After changing the mapping: re-run conve
 | QualityTools-1.0.7_for_1.12.2.jar | Gameplay (combat/items) | TODO |
 | Quark-r1.6-179.jar | World gen + gameplay | world gen DONE, gameplay TODO |
 | RLArtifacts-1.1.2.jar | Gameplay (items/baubles) | TODO |
-| RLCombat-1.12.2-2.0.8.jar | Gameplay (combat/items) | TODO |
+| RLCombat-1.12.2-2.0.8.jar | Gameplay (combat/items) | DONE (v0.13.0) |
 | RLMixins-1.2.15.jar | RLCraft tweaks/scripts | TODO (apply what they change) |
 | RLTooltips.zip | Resource pack | with its mod |
 | RLTweaker-1.12.2-0.5.12.jar | RLCraft tweaks/scripts | TODO (apply what they change) |
 | RTG-1.12.2-6.1.0.0-snapshot.1.jar | World gen | SKIP (user dropped / not used) |
-| ReachFix-1.12.2-1.0.8.jar | Performance/client/UI tweak | not needed (1.21 equivalents can be installed) |
+| ReachFix-1.12.2-1.0.8.jar | Gameplay (combat) | DONE (v0.13.0, minimal, needed by RLCombat) |
 | RealBench-1.12.2-1.3.3.jar | Gameplay (misc) | TODO |
 | RealisticTorches-1.12.2-2.1.2.jar | Gameplay (survival) | TODO |
 | RebornCore-1.12.2-3.19.5-universal.jar | Library | only when a ported mod needs it |
@@ -207,15 +207,15 @@ look-alikes (convert_rc.py MOD_BLOCKS). After changing the mapping: re-run conve
 | ScalingHealth-1.12.2-1.3.42+147.jar | Gameplay (mob difficulty/spawn rules) | TODO |
 | SereneSeasons-1.12.2-1.2.18-universal.jar | Gameplay | TODO (1.12 port) |
 | SetBonus-1.12.2.020.jar | Gameplay (combat/items) | TODO |
-| ShieldBreak-1.1.3.jar | Gameplay (combat/items) | TODO |
+| ShieldBreak-1.1.3.jar | Gameplay (combat/items) | DONE (v0.13.0) |
 | SilentLib-1.12.2-3.0.14+168.jar | Library | only when a ported mod needs it |
 | SimpleDifficulty-1.12.2-0.3.9.jar | Gameplay (survival) | DONE (v0.12.0) |
 | SnowRealMagic-1.12.2-0.7.1.jar | World gen | DONE (world gen) |
 | SoManyEnchantments-0.5.5.jar | Gameplay (combat/items) | TODO |
 | SoundFilters-0.12.1_for_1.12.jar | Client visuals/feel | TODO later (client look/feel: port 1.12 or check) |
 | SpartanHUDBaubles-1.12.2-1.0.0.jar | Gameplay (items/baubles) | TODO |
-| SpartanShields-1.12.2-1.5.5.jar | Gameplay (combat/items) | TODO |
-| SpartanWeaponry-1.12.2-1.5.3.jar | Gameplay (combat/items) | TODO |
+| SpartanShields-1.12.2-1.5.5.jar | Gameplay (combat/items) | DONE (v0.13.0) |
+| SpartanWeaponry-1.12.2-1.5.3.jar | Gameplay (combat/items) | DONE (v0.13.0) |
 | SpawnerControl-1.6.3b.jar | Gameplay (mob difficulty/spawn rules) | TODO |
 | StandardExpansion-3.4.173.jar | RLCraft tweaks/scripts | TODO (apply what they change) |
 | Surge-1.12.2-2.0.79.jar | Performance/client/UI tweak | not needed (1.21 equivalents can be installed) |
@@ -280,7 +280,7 @@ look-alikes (convert_rc.py MOD_BLOCKS). After changing the mapping: re-run conve
 | sit-1.12.2-v1.3.jar | Gameplay (misc) | TODO |
 | spark-forge.jar | Performance/client/UI tweak | not needed (1.21 equivalents can be installed) |
 | spartandefiled-1.0.jar | Gameplay (combat/items) | TODO |
-| spartanfire_rlcraft-1.1.0.jar | Gameplay (combat/items) | TODO |
+| spartanfire_rlcraft-1.1.0.jar | Gameplay (combat/items) | DONE (v0.13.0) |
 | switchbow-1.6.8.jar | Gameplay (combat/items) | TODO |
 | tnt_utilities-mc1.12-1.2.3.jar | Gameplay (misc) | TODO |
 | trumpetskeleton-1.12-1.0.2.1.jar | Gameplay (mobs) | TODO |
