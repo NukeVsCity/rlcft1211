@@ -77,3 +77,12 @@ config="iceandfire.mixins.json"
 
 [[mixins]]
 config="firstaid.mixins.json"
+
+[[mods]]
+modId="spartanweaponry"
+version="1.5.3"
+displayName="Spartan Weaponry (1.12 RLCraft port)"
+description='''Spartan Weaponry 1.5.3 as in RLCraft 2.9.3, ported from the 1.12 code with RLCraft's config.'''
+
+[[mixins]]
+config="spartanweaponry.mixins.json"
