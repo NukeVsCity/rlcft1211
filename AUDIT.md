@@ -208,7 +208,7 @@ look-alikes (convert_rc.py MOD_BLOCKS). After changing the mapping: re-run conve
 | SereneSeasons-1.12.2-1.2.18-universal.jar | Gameplay | TODO (1.12 port) |
 | SetBonus-1.12.2.020.jar | Gameplay (combat/items) | TODO |
 | ShieldBreak-1.1.3.jar | Gameplay (combat/items) | DONE (v0.13.0) |
-| SilentLib-1.12.2-3.0.14+168.jar | Library | only when a ported mod needs it |
+| SilentLib-1.12.2-3.0.14+168.jar | Library | DONE (v0.14.0, the parts Scaling Health uses, inside scalinghealth) |
 | SimpleDifficulty-1.12.2-0.3.9.jar | Gameplay (survival) | DONE (v0.12.0) |
 | SnowRealMagic-1.12.2-0.7.1.jar | World gen | DONE (world gen) |
 | SoManyEnchantments-0.5.5.jar | Gameplay (combat/items) | TODO |
