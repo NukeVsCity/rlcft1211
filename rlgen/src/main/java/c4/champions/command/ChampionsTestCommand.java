@@ -50,6 +50,33 @@ public class ChampionsTestCommand {
             say(c.getSource(), "ranks " + c4.champions.common.rank.RankManager.getRanks().keySet() + " simulated tiers " + t);
             return 1;
          })))
+         .then(Commands.literal("target").executes(c -> {
+            for (Mob champ : near(c.getSource())) {
+               Mob villager = EntityType.VILLAGER.create(c.getSource().getLevel());
+               villager.moveTo(champ.getX() + 6, champ.getY(), champ.getZ());
+               villager.setNoAi(true);
+               villager.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000.0);
+               villager.setHealth(1000.0F);
+               villager.addTag("ctarget");
+               c.getSource().getLevel().addFreshEntity(villager);
+               champ.setTarget(villager);
+               say(c.getSource(), champ.getId() + " targets villager " + villager.getId());
+            }
+            return 1;
+         }))
+         .then(Commands.literal("status").executes(c -> {
+            for (Mob v : c.getSource().getLevel().getEntitiesOfClass(Mob.class, new AABB(BlockPos.containing(c.getSource().getPosition())).inflate(16),
+                  m -> m.getTags().contains("ctarget"))) {
+               say(c.getSource(), "villager " + v.getId() + " hp " + v.getHealth() + " effects "
+                  + v.getActiveEffectsMap().keySet().stream().map(h -> h.unwrapKey().get().location().toString()).toList() + " fire " + v.getRemainingFireTicks());
+            }
+            for (Entity e : c.getSource().getLevel().getEntities((Entity)null, new AABB(BlockPos.containing(c.getSource().getPosition())).inflate(16),
+                  e -> e.getType().builtInRegistryHolder().key().location().getNamespace().equals("champions")
+                     || e instanceof net.minecraft.world.entity.AreaEffectCloud || e instanceof net.minecraft.world.entity.monster.Silverfish)) {
+               say(c.getSource(), "  entity " + EntityType.getKey(e.getType()) + " at " + e.blockPosition());
+            }
+            return 1;
+         }))
          .then(Commands.literal("info").executes(c -> info(c.getSource())))
          .then(Commands.literal("hits").then(Commands.argument("n", IntegerArgumentType.integer(1)).executes(c -> hits(c.getSource(), IntegerArgumentType.getInteger(c, "n")))))
          .then(Commands.literal("hurt").then(Commands.argument("n", IntegerArgumentType.integer(1)).executes(c -> hurt(c.getSource(), IntegerArgumentType.getInteger(c, "n")))))
