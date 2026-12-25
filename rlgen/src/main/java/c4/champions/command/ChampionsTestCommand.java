@@ -41,6 +41,15 @@ public class ChampionsTestCommand {
          .then(Commands.literal("roll").then(Commands.argument("type", ResourceLocationArgument.id()).then(Commands.argument("n", IntegerArgumentType.integer(1))
             .then(Commands.argument("how", StringArgumentType.word()).executes(c -> roll(c.getSource(), BuiltInRegistries.ENTITY_TYPE.get(
                ResourceLocationArgument.getId(c, "type")), IntegerArgumentType.getInteger(c, "n"), StringArgumentType.getString(c, "how")))))))
+         .then(Commands.literal("ranksim").then(Commands.argument("n", IntegerArgumentType.integer(1)).executes(c -> {
+            Mob z = EntityType.ZOMBIE.create(c.getSource().getLevel());
+            TreeMap<Integer, Integer> t = new TreeMap<>();
+            for (int i = 0; i < IntegerArgumentType.getInteger(c, "n"); i++) {
+               t.merge(c4.champions.common.util.ChampionHelper.generateRank(z).getTier(), 1, Integer::sum);
+            }
+            say(c.getSource(), "ranks " + c4.champions.common.rank.RankManager.getRanks().keySet() + " simulated tiers " + t);
+            return 1;
+         })))
          .then(Commands.literal("info").executes(c -> info(c.getSource())))
          .then(Commands.literal("hits").then(Commands.argument("n", IntegerArgumentType.integer(1)).executes(c -> hits(c.getSource(), IntegerArgumentType.getInteger(c, "n")))))
          .then(Commands.literal("hurt").then(Commands.argument("n", IntegerArgumentType.integer(1)).executes(c -> hurt(c.getSource(), IntegerArgumentType.getInteger(c, "n")))))
@@ -110,7 +119,7 @@ public class ChampionsTestCommand {
          Mob villager = EntityType.VILLAGER.create(level);
          villager.moveTo(champ.getX() + 1, champ.getY(), champ.getZ());
          level.addFreshEntity(villager);
-         villager.setInvulnerable(false);
+         villager.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000.0);
          StringBuilder b = new StringBuilder();
          float dmg = 0;
          for (int i = 0; i < n; i++) {

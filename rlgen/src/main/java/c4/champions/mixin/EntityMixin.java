@@ -1,6 +1,7 @@
 package c4.champions.mixin;
 
 import net.minecraft.world.entity.Entity;
+import c4.champions.common.affix.ChampionsFireImmune;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
