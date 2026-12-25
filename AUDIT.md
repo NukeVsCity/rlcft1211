@@ -121,7 +121,7 @@ look-alikes (convert_rc.py MOD_BLOCKS). After changing the mapping: re-run conve
 | BetterQuesting-3.5.329.jar | Gameplay (misc) | TODO |
 | BetterTabs-1.0.4.jar | Performance/client/UI tweak | not needed (1.21 equivalents can be installed) |
 | BlockOverlayFix-1.12.2-1.0.0.jar | Performance/client/UI tweak | not needed (1.21 equivalents can be installed) |
-| Bloodmoon-MC1.12.2-1.5.3.jar | Gameplay (mob difficulty/spawn rules) | TODO |
+| Bloodmoon-MC1.12.2-1.5.3.jar | Gameplay (mob difficulty/spawn rules) | DONE (v0.14.0) |
 | Born In A Barn V1.8-1.12-1.1.jar | Gameplay (mobs) | TODO |
 | Bountiful Baubles-1.12.2-0.1.8.jar | Gameplay (items/baubles) | TODO |
 | Bountiful-1.12.2-2.2.3.jar | World gen + gameplay | world gen DONE, gameplay TODO |
@@ -157,7 +157,7 @@ look-alikes (convert_rc.py MOD_BLOCKS). After changing the mapping: re-run conve
 | GooglyEyes-1.12.2-7.1.1.jar | Gameplay (misc) | TODO |
 | HelpFixer-1.12.1-1.5.18.jar | Performance/client/UI tweak | not needed (1.21 equivalents can be installed) |
 | ISeeDragons-1.2.1.jar | Client visuals/feel | TODO later (client look/feel: port 1.12 or check) |
-| InfernalMobs-1.12.2.jar | Gameplay (mob difficulty/spawn rules) | TODO |
+| InfernalMobs-1.12.2.jar | Gameplay (mob difficulty/spawn rules) | DONE (v0.14.0) |
 | Inspirations-1.12.2-0.2.9.jar | Gameplay (misc) | TODO |
 | InventoryTweaks-1.64+dev.151.jar | Performance/client/UI tweak | not needed (1.21 equivalents can be installed) |
 | ItemPhysic_Full_1.4.37_mc1.12.2.jar | Gameplay (misc) | TODO |
@@ -204,7 +204,7 @@ look-alikes (convert_rc.py MOD_BLOCKS). After changing the mapping: re-run conve
 | RoguelikeDungeonsFnarEdition-1.12.2-2.4.4.jar | World gen | DONE (world gen) |
 | Ruins-1.12.2.jar | World gen | DONE (world gen) |
 | SRParasites-1.12.2v1.9.11.jar | Gameplay (mobs) | TODO |
-| ScalingHealth-1.12.2-1.3.42+147.jar | Gameplay (mob difficulty/spawn rules) | TODO |
+| ScalingHealth-1.12.2-1.3.42+147.jar | Gameplay (mob difficulty/spawn rules) | DONE (v0.14.0) |
 | SereneSeasons-1.12.2-1.2.18-universal.jar | Gameplay | TODO (1.12 port) |
 | SetBonus-1.12.2.020.jar | Gameplay (combat/items) | TODO |
 | ShieldBreak-1.1.3.jar | Gameplay (combat/items) | DONE (v0.13.0) |
@@ -245,7 +245,7 @@ look-alikes (convert_rc.py MOD_BLOCKS). After changing the mapping: re-run conve
 | callablehorses-1.12.2-1.1.1.jar | Gameplay (misc) | TODO |
 | carrotslib-mc1.12.2-1.0.0b1.jar | Library | only when a ported mod needs it |
 | carryon-1.12.2-1.12.7.23.jar | Gameplay (misc) | TODO |
-| champions-1.12.2-1.0.11.10.jar | Gameplay (mob difficulty/spawn rules) | TODO |
+| champions-1.12.2-1.0.11.10.jar | Gameplay (mob difficulty/spawn rules) | DONE (v0.14.0) |
 | classyhats-1.6.0.jar | Gameplay (items/baubles) | TODO |
 | comforts-1.12.2-1.4.1.3.jar | Gameplay (survival) | TODO |
 | corpsecomplex-1.12.2-1.0.12.0.jar | Gameplay (survival) | TODO |

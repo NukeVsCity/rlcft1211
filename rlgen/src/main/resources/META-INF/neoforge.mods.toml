@@ -168,3 +168,21 @@ description='''Bloodmoon 1.5.3 as in RLCraft 2.9.3, ported from the 1.12 code wi
 
 [[mixins]]
 config="bloodmoon.mixins.json"
+
+[[mods]]
+modId="infernalmobs"
+version="1.7.6"
+displayName="Infernal Mobs (1.12 RLCraft port)"
+description='''Infernal Mobs 1.7.6 (rare/ultra/infernal elite mobs with modifiers) as in RLCraft 2.9.3, ported from the 1.12 code with RLCraft's config.'''
+
+[[mixins]]
+config="infernalmobs.mixins.json"
+
+[[mods]]
+modId="champions"
+version="1.12.2-1.0.11.10"
+displayName="Champions (1.12 RLCraft port)"
+description='''Champions 1.0.11 (tiered champion mobs with affixes) as in RLCraft 2.9.3, ported from the 1.12 code with RLCraft's config.'''
+
+[[mixins]]
+config="champions.mixins.json"
